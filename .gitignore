@@ -1,0 +1,42 @@
+# Build de Java / Eclipse
+/build/
+/bin/
+/out/
+/target/
+*.class
+
+# Toolchain local (Tomcat descargado, etc.)
+/.tools/
+
+# Configuración local de IDE
+/.settings/
+/.classpath
+/.project
+/.vscode/
+
+# Credenciales y configuración local
+.env
+.env.*
+!.env.example
+!deploy/aws/.env.template
+*.properties.local
+/docker-compose.override.yml
+
+# Volcados privados de base de datos (pueden contener PII y hashes).
+# El dump de datos genéricos del prototipo es database/libaas_upn.sql.
+/database/private/
+/database/*backup*.sql
+/database/respaldo_*.sql
+/database/*.private.sql
+/database/*-20*.sql
+
+# Logs, resultados locales y archivos de sistema operativo
+*.log
+/Logs/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# Certificados TLS: se generan en el servidor, nunca se versionan.
+/deploy/aws/nginx/certs/

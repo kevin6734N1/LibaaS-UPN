@@ -1,0 +1,3 @@
+<%@ page pageEncoding="UTF-8" %>
+<link rel="stylesheet" href="<%= request.getContextPath() %>/css/accesibilidad.css?v=colores-20261010-2">
+<meta name="libaas-accesibilidad-api" content="<%= request.getContextPath() %><%= libreria.util.TenantContext.getCurrentTenant() != null ? "/" + libreria.util.Html.escape(libreria.util.TenantContext.getCurrentTenant().getSlug()) : "" %>/api/accesibilidad">

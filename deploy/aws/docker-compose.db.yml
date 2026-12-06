@@ -1,0 +1,29 @@
+# OBSOLETO — NO USAR (I7, #14).
+# En producción MySQL corre como contenedor libaas-mysql-prod (mysql:8.4) en la
+# EC2 de base de datos, y este archivo no se usa para levantarlo.
+# Ver docker-compose.app.yml.
+services:
+  # Base de Datos MySQL 8.4 para LibaaS (Alojada en EC2 DB dedicada)
+  db:
+    image: mysql:8.4
+    container_name: libaas-mysql-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME:-libaas_upn}
+      MYSQL_USER: ${DB_USER:-libaas_app}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    ports:
+      # Expuesto al host de la EC2 DB en 3306.
+      # El AWS Security Group SG-DB limita el acceso exclusivamente al SG-App.
+      - "3306:3306"
+    volumes:
+      - /var/lib/mysql:/var/lib/mysql
+      - ./mysql/my.cnf:/etc/mysql/conf.d/libaas.cnf:ro
+      - /var/log/mysql:/var/log/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s

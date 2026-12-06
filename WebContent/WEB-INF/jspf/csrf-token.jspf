@@ -1,0 +1,18 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- F5/C2: expone el token CSRF del panel y añade la cabecera a los POST del fetch. --%>
+<meta name="csrf-token" content="<%= libreria.util.Html.escape(libreria.util.Csrf.token(session)) %>">
+<script>
+(function () {
+  var token = document.querySelector('meta[name="csrf-token"]').getAttribute('content');
+  var fetchOriginal = window.fetch;
+  if (!token || !fetchOriginal || !window.Headers) return;
+  window.fetch = function (input, init) {
+    init = init || {};
+    if (String(init.method || '').toUpperCase() === 'POST') {
+      init.headers = new Headers(init.headers || {});
+      if (!init.headers.has('X-CSRF-Token')) init.headers.set('X-CSRF-Token', token);
+    }
+    return fetchOriginal(input, init);
+  };
+})();
+</script>

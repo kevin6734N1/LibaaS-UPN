@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- F4/C5: Tomcat 11 no soporta el elemento same-site de cookie-config en
+     web.xml (no existe en el esquema Jakarta Servlet 6.0 y no lo lee),
+     por eso no emitia el atributo. El CookieProcessor del contexto es el
+     mecanismo soportado: hace que JSESSIONID salga con SameSite=Lax.
+     El maven-war-plugin empaqueta este archivo como META-INF/context.xml
+     dentro del WAR y Tomcat lo aplica al desplegar la aplicacion. -->
+<Context>
+  <CookieProcessor sameSiteCookies="lax"/>
+</Context>

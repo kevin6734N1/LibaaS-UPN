@@ -1,0 +1,12 @@
+.git
+.tools
+target
+build
+bin
+out
+node_modules
+.env
+.env.*
+!.env.example
+database/private
+*.log

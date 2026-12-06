@@ -1,0 +1,55 @@
+<%@ page pageEncoding="UTF-8" %>
+<%
+    String sidebarRole = String.valueOf(session.getAttribute("rol"));
+    boolean sidebarGlobal = "SUPERADMIN".equalsIgnoreCase(sidebarRole);
+    boolean sidebarOwner = "ADMIN".equalsIgnoreCase(sidebarRole);
+    String sidebarPage = request.getServletPath();
+    if (sidebarPage != null) sidebarPage = sidebarPage.substring(sidebarPage.lastIndexOf('/') + 1);
+    libreria.models.Tenant sidebarTenant = libreria.util.TenantContext.getCurrentTenant();
+    String sidebarName = sidebarGlobal ? "LibaaS Platform" :
+            (sidebarTenant != null ? sidebarTenant.getNombre() : "LibaaS");
+    String[][] sidebarItems = sidebarGlobal ? new String[][] {
+        {"superadmin.jsp", "dashboard.png", "Plataforma Global"},
+        {"superadmin-librerias.jsp", "tienda.png", "Librerías"},
+        {"admin-cupones.jsp", "ventas.png", "Cupones (Auditoría)"},
+        {"superadmin-reportes.jsp", "reportes.png", "Reportes Agregados"}
+    } : new String[][] {
+        {"admin.jsp", "dashboard.png", "Dashboard"},
+        {"admin-pedidos.jsp", "pedidos.png", "Pedidos"},
+        {"productos.jsp", "productos.png", "Productos"},
+        {"clientes.jsp", "clientes.png", "Clientes"},
+        {"admin-empleados.jsp", "usuario.png", "Personal (Vendedores)"},
+        {"admin-cupones.jsp", "ventas.png", "Cupones"},
+        {"admin-plan.jsp", "ventas.png", "Mi Plan y Soporte"},
+        {"configuracion.jsp", "tienda.png", "Configuración"},
+        {"reportes.jsp", "reportes.png", "Reportes"}
+    };
+%>
+<aside class="sidebar admin-sidebar">
+  <div class="sb-logo">
+    <div class="sb-brand">
+      <img src="<%= libreria.util.TenantBranding.logoUrl(sidebarGlobal ? null : sidebarTenant, request.getContextPath()) %>" data-tenant-logo class="icon-img" alt="" aria-hidden="true">
+      <span><%= libreria.util.Html.escape(sidebarName) %></span>
+    </div>
+    <span class="sb-subtitle"><%= sidebarGlobal ? "Consola SuperAdmin" :
+            (sidebarOwner ? "Panel de Administración" : "Panel de Vendedor") %></span>
+  </div>
+  <nav aria-label="Navegación del panel">
+    <% for (int sidebarIndex = 0; sidebarIndex < sidebarItems.length; sidebarIndex++) {
+         if (!sidebarGlobal && !sidebarOwner && sidebarIndex >= 4) continue;
+         String[] sidebarItem = sidebarItems[sidebarIndex];
+         boolean sidebarActive = sidebarItem[0].equals(sidebarPage);
+    %>
+    <a href="<%= sidebarItem[0] %>"<%= sidebarActive ? " class=\"active\" aria-current=\"page\"" : "" %>>
+      <img src="images/<%= sidebarItem[1] %>" class="icon-img" alt="" aria-hidden="true">
+      <span><%= sidebarItem[2] %></span>
+    </a>
+    <% } %>
+    <div class="sidebar-sep" role="separator"></div>
+    <% if (!sidebarGlobal) { %>
+    <a href="index.jsp"><img src="images/tienda.png" class="icon-img" alt="" aria-hidden="true"><span>Ver tienda</span></a>
+    <% } %>
+    <a href="LogoutServlet"><img src="images/logout.png" class="icon-img" alt="" aria-hidden="true"><span>Cerrar sesión</span></a>
+  </nav>
+</aside>
+<%@ include file="/WEB-INF/jspf/csrf-token.jspf" %>

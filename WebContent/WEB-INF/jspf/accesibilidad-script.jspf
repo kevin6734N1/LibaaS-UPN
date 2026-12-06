@@ -1,0 +1,2 @@
+<%@ page pageEncoding="UTF-8" %>
+<script src="<%= request.getContextPath() %>/js/accesibilidad.js?v=colores-20261010-2"></script>

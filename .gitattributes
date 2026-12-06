@@ -1,0 +1,25 @@
+# Normalizar texto en el repositorio; Git conserva el EOL nativo del entorno.
+* text=auto
+
+# El código Java histórico está en CRLF; conservarlo para evitar diffs masivos.
+*.java -text whitespace=cr-at-eol
+*.xml text
+.classpath text
+.project text
+
+*.md text eol=lf
+*.sql text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+*.jar binary
+
+# Los scripts de shell corren en Linux (EC2): forzar LF para evitar
+# "$'\r': command not found" al desplegar desde Windows.
+*.sh text eol=lf
+*.class binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary

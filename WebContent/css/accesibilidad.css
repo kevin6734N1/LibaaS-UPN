@@ -1,0 +1,207 @@
+/* ==========================================================================
+   LibaaS - Módulo de Accesibilidad Universal y Adaptación de Daltonismo (ODS10)
+   Proporciona adaptaciones perceptibles de paleta, bordes, símbolos y navegación
+   por teclado sin alterar datos de negocio ni depender solo del color.
+   ========================================================================== */
+
+/* Botón flotante / barra universal de accesibilidad */
+.accesibilidad-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid #d0d7de;
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.85rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.accesibilidad-bar label {
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.accesibilidad-bar select {
+  border: 1px solid #c0c0c0;
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 0.82rem;
+  background-color: #fff;
+  cursor: pointer;
+}
+
+.accesibilidad-flotante {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 500;
+  max-width: calc(100vw - 32px);
+  flex-wrap: wrap;
+}
+
+/* Foco visible universal accesible por teclado */
+*:focus-visible {
+  outline: 3px solid #0969da !important;
+  outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   Modo Protanopia (Dificultad con longitudes de onda rojas)
+   Adaptación: Azul cobalto / Naranja ámbar con alto contraste y símbolos
+   ========================================================================== */
+body.modo-protanopia {
+  --azul: #023e8a !important;
+  --azul-dark: #012a5e !important;
+  --amarillo: #ffd166 !important;
+  --amarillo-dark: #e8b844 !important;
+  --verde: #0077b6 !important;
+  --rojo: #b83b00 !important;
+  --color-exito: #0077b6 !important;
+  --color-peligro: #e85d04 !important;
+  --color-alerta: #ffb703 !important;
+  --color-primario: #023e8a !important;
+}
+
+body.modo-protanopia .badge-exito,
+body.modo-protanopia .badge-entregado {
+  background-color: #0077b6 !important;
+  color: #ffffff !important;
+  border: 2px solid #03045e !important;
+}
+body.modo-protanopia .badge-exito::before {
+  content: "[✓] ";
+}
+
+body.modo-protanopia .badge-cancelado,
+body.modo-protanopia .badge-error {
+  background-color: #e85d04 !important;
+  color: #ffffff !important;
+  border: 2px dashed #6a040f !important;
+}
+body.modo-protanopia .badge-cancelado::before {
+  content: "[✕] ";
+}
+
+body.modo-protanopia .badge-pendiente {
+  background-color: #ffb703 !important;
+  color: #000000 !important;
+  border: 2px dotted #000000 !important;
+}
+body.modo-protanopia .badge-pendiente::before {
+  content: "[⏳] ";
+}
+
+/* ==========================================================================
+   Modo Deuteranopia (Dificultad con longitudes de onda verdes)
+   Adaptación: Azul marino / Amarillo dorado / Púrpura con formas geométricas
+   ========================================================================== */
+body.modo-deuteranopia {
+  --azul: #3f2d80 !important;
+  --azul-dark: #281b56 !important;
+  --amarillo: #dbeafe !important;
+  --amarillo-dark: #bdd7fa !important;
+  --verde: #1d3557 !important;
+  --rojo: #7209b7 !important;
+  --color-exito: #1d3557 !important;
+  --color-peligro: #7209b7 !important;
+  --color-alerta: #f77f00 !important;
+  --color-primario: #3f2d80 !important;
+}
+
+body.modo-deuteranopia .badge-exito,
+body.modo-deuteranopia .badge-entregado {
+  background-color: #1d3557 !important;
+  color: #ffffff !important;
+  border: 2px solid #a8dadc !important;
+}
+body.modo-deuteranopia .badge-exito::before {
+  content: "● ";
+}
+
+body.modo-deuteranopia .badge-cancelado,
+body.modo-deuteranopia .badge-error {
+  background-color: #7209b7 !important;
+  color: #ffffff !important;
+  border: 2px double #f72585 !important;
+}
+body.modo-deuteranopia .badge-cancelado::before {
+  content: "▲ ";
+}
+
+body.modo-deuteranopia .badge-pendiente {
+  background-color: #f77f00 !important;
+  color: #ffffff !important;
+  border: 2px solid #000000 !important;
+}
+body.modo-deuteranopia .badge-pendiente::before {
+  content: "■ ";
+}
+
+/* ==========================================================================
+   Modo Tritanopia (Dificultad con longitudes de onda azules / amarillas)
+   Adaptación: Turquesa brillante / Rojo carmesí / Gris oscuro
+   ========================================================================== */
+body.modo-tritanopia {
+  --azul: #005f65 !important;
+  --azul-dark: #003f44 !important;
+  --amarillo: #f7d6e0 !important;
+  --amarillo-dark: #e9b5c6 !important;
+  --verde: #006d77 !important;
+  --rojo: #b00038 !important;
+  --color-exito: #00a896 !important;
+  --color-peligro: #d90429 !important;
+  --color-alerta: #5c677d !important;
+  --color-primario: #005f65 !important;
+}
+
+body.modo-tritanopia .badge-exito,
+body.modo-tritanopia .badge-entregado {
+  background-color: #00a896 !important;
+  color: #ffffff !important;
+  border: 2px solid #028090 !important;
+}
+body.modo-tritanopia .badge-exito::before {
+  content: "[OK] ";
+}
+
+body.modo-tritanopia .badge-cancelado,
+body.modo-tritanopia .badge-error {
+  background-color: #d90429 !important;
+  color: #ffffff !important;
+  border: 2px solid #ef233c !important;
+}
+body.modo-tritanopia .badge-cancelado::before {
+  content: "[NO] ";
+}
+
+body.modo-tritanopia .badge-pendiente {
+  background-color: #5c677d !important;
+  color: #ffffff !important;
+  border: 2px dotted #ffffff !important;
+}
+body.modo-tritanopia .badge-pendiente::before {
+  content: "[WAIT] ";
+}
+
+/* Adaptar también controles que todavía usan colores fijos o estilos inline. */
+body:is(.modo-protanopia, .modo-deuteranopia, .modo-tritanopia)
+:is(.btn-primary, .btn-agregar, .btn-comprar, .btn-carrito, .btn-guardar,
+    .btn-nuevo, .tab-btn.active, .periodo-btn.active) {
+  background: var(--azul) !important;
+  color: #fff !important;
+  border-color: var(--azul) !important;
+}
+body:is(.modo-protanopia, .modo-deuteranopia, .modo-tritanopia)
+:is(.btn-exportar, .ranking-valor, .stat-num) {
+  color: var(--azul) !important;
+  border-color: var(--azul) !important;
+}
+body:is(.modo-protanopia, .modo-deuteranopia, .modo-tritanopia) .btn-exportar[style] {
+  background: var(--azul) !important;
+  color: #fff !important;
+}

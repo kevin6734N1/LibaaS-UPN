@@ -1,0 +1,8 @@
+<%@ page pageEncoding="UTF-8" %>
+<%
+    if (session.getAttribute("adminId") == null ||
+            !"SUPERADMIN".equalsIgnoreCase(String.valueOf(session.getAttribute("rol")))) {
+        response.sendRedirect(request.getContextPath() + "/login.jsp");
+        return;
+    }
+%>
