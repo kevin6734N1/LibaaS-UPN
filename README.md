@@ -164,9 +164,19 @@ Variables leídas desde `.env` (Docker Compose) o del entorno del proceso:
 
 La cuenta de plataforma inicial se puede crear con `libreria.util.Bootstrap`, que lee `LIBAAS_SUPERADMIN_EMAIL`, `LIBAAS_SUPERADMIN_CODE` y `LIBAAS_SUPERADMIN_PASSWORD` (mínimo 12 caracteres).
 
+## Documentación
+
+La documentación técnica completa está en [`Docs/`](Docs/README.md):
+
+- [Estado actual](Docs/00-estado-actual.md) · [Arquitectura y código](Docs/01-arquitectura-y-codigo.md) · [Bitácora y pruebas](Docs/02-bitacora-y-pruebas.md)
+- [Entorno y frontend](Docs/03-entorno-y-frontend.md) · [Base de datos](Docs/DB.md) · [Guía de demo](Docs/GUIA_DEMO_AVANCE.md)
+- [Despliegue de referencia en AWS](Docs/04-despliegue-y-demo-aws.md) · [Reglas de Git](Docs/AGENTS.md)
+
+Es una versión saneada: no contiene secretos de configuración, direcciones privadas, IDs de infraestructura ni datos reales. Solo conserva las cuentas ficticias de demostración (`@demo.test`).
+
 ## Despliegue de referencia
 
-`deploy/aws/` conserva la configuración del despliegue del curso (nginx como proxy inverso, Compose por rol y scripts de respaldo), como referencia de cómo se llevó el prototipo a dos instancias EC2. No es necesario para ejecutar el proyecto en local.
+`deploy/aws/` conserva la configuración del despliegue del curso (nginx como proxy inverso, Compose por rol y scripts de respaldo), como referencia de cómo se llevó el prototipo a dos instancias EC2. No es necesario para ejecutar el proyecto en local. El detalle operativo, ya sin valores reales, está en [Docs/04-despliegue-y-demo-aws.md](Docs/04-despliegue-y-demo-aws.md).
 
 ## Límites del prototipo
 
